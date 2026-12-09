@@ -322,3 +322,53 @@ def archived_trainees(request):
 def payment_success(request):
     context={}
     return render(request, 'trainees/successpage.html', context)
+
+
+
+
+
+import csv
+from django.http import HttpResponse
+
+
+def export_tcsv(request):
+    # Create the HttpResponse object with the appropriate CSV header.
+    response = HttpResponse(content_type="text/csv")
+    response["Content-Disposition"] = 'attachment; filename="data.csv"'
+
+    # Create a CSV writer object using the HttpResponse as the file.
+    writer = csv.writer(response)
+
+    # Write the header row
+    writer.writerow(
+        [
+        
+            "first_name",
+            "last_name",
+            "place",
+            "contract",
+            "district",
+            "venue",
+            "course",
+            "level",
+        ]
+    )  # Replace with your model's fields
+
+    # Write data rows
+    for obj in Trainee.objects.all():
+        writer.writerow(
+            [
+     
+                obj.first_name,
+                obj.last_name,
+                obj.place,
+                obj.contact,
+                obj.district,
+                obj.venue,
+                obj.course,
+                obj.level,
+            ]
+        )  # Replace with your model's fields
+
+    return response
+

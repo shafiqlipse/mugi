@@ -20,4 +20,5 @@ urlpatterns = [
     path("update_trainee/<int:id>", trainee_update, name="update_trainee"),
     path("activate_trainee/<int:id>", activate_trainee, name="activate_trainee"),
     path("successpage/", payment_success, name="payment_success"),
+    path('export_tcsv/', export_tcsv, name='export_tcsv'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
