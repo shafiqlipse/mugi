@@ -82,6 +82,7 @@ class TraineeUpdateForm(forms.ModelForm):
             "venue",
             "course",
             "level",
+            "photo",
             "status",
             "residence_type",
         ]
