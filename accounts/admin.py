@@ -30,9 +30,9 @@ class SchoolAdmin(admin.ModelAdmin):  # Inherit from admin.ModelAdmin
     search_fields =( "name", "center_number", "emis_number")  # Use school__name instead of school
 
 class TraineeAdmin(admin.ModelAdmin):  # Inherit from admin.ModelAdmin
-    list_display = ("first_name", "last_name", "course", "venue", "gender")
+    list_display = ("first_name", "last_name", "course", "venue", "gender","status")
     search_fields =("first_name", "last_name" )  # Use school__name instead of school
-
+    list_filter = ("venue", "course")
 
 
 
