@@ -260,7 +260,7 @@ def all_athletes(request):
 
 # schools list, tuple or array
 
-@staff_required
+@login_required(login_url="login")
 def archives_data_view(request):
     draw = int(request.GET.get('draw', 1))
     start = int(request.GET.get('start', 0))
@@ -301,7 +301,7 @@ def archives_data_view(request):
         'data': data,
     })
     
-@staff_required
+@login_required(login_url="login")
 def archives(request):
 
     archives_list = Athlete.objects.select_related("school").filter(status__iexact="completed")
